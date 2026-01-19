@@ -41,6 +41,11 @@ bld/
 # Mac
 .DS_Store
 
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
