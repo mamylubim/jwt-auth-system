@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Auth System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="auth-section" class="auth-section">
+            <div class="auth-container">
+                <h1>Вход в систему</h1>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Войти</button>
+                </form>
+                <p class="toggle-link">
+                    Нет аккаунта? <a href="#" id="show-register">Зарегистрироваться</a>
+                </p>
+                <div id="auth-error" class="error-message"></div>
+            </div>
+        </div>
+
+        <div id="register-section" class="auth-section" style="display: none;">
+            <div class="auth-container">
+                <h1>Регистрация</h1>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-login">Логин:</label>
+                        <input type="text" id="register-login" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-firstname">Имя:</label>
+                        <input type="text" id="register-firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-lastname">Фамилия:</label>
+                        <input type="text" id="register-lastname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-title">Обращение:</label>
+                        <select id="register-title" required>
+                            <option value="">Выберите</option>
+                            <option value="Mr">Г-н</option>
+                            <option value="Mrs">Г-жа</option>
+                            <option value="Ms">Г-жа</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Пароль:</label>
+                        <input type="password" id="register-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Подтвердите пароль:</label>
+                        <input type="password" id="register-confirm-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="register-accept-terms" required>
+                            Я согласен с условиями использования
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                </form>
+                <p class="toggle-link">
+                    Уже есть аккаунт? <a href="#" id="show-login">Войти</a>
+                </p>
+                <div id="register-error" class="error-message"></div>
+                <div id="register-success" class="success-message"></div>
+            </div>
+        </div>
+
+        <div id="main-section" class="main-section" style="display: none;">
+            <header>
+                <h1>Добро пожаловать!</h1>
+                <button id="logout-btn" class="btn btn-secondary">Выйти</button>
+            </header>
+            <div class="user-info">
+                <h2>Информация о пользователе</h2>
+                <div id="user-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
